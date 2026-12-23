@@ -1,7 +1,7 @@
 # Contributing
 
-Shale is a personal project, and questions, bug reports and corrections are welcome as issues. A
-report of data loss is the most useful kind: include the steps, and the database directory if you can.
+Shale is a personal project. Questions, bug reports and corrections are welcome as issues. Data loss is
+the most useful thing to report: include the steps, and the database directory if you can.
 
 ## Set up
 
@@ -23,14 +23,14 @@ the scripts install lives in `.tools/`, so deleting that folder removes it.
    order, and the first unfinished one is next.
 2. Cut a branch from `main` with a name such as `m06/leveled-compaction` or `fix/wal-torn-tail`.
    [Commits and branches](documentation/conventions/commits.md) has the pattern.
-3. Write a [decision record](documentation/adr/README.md) first if the change touches bytes on disk,
-   the public API or the module graph.
-4. Write the failing test, then the change.
+3. If the change touches bytes on disk, the public API or the module graph, write a
+   [decision record](documentation/adr/README.md) first.
+4. Write a test that fails, then the change.
 5. Run `./gradlew build crashTest`.
 6. Rebase on `main`, push the branch and open a pull request.
 
-Pull requests are landed by rebasing and fast-forwarding `main` from the command line. GitHub's merge
-button is not used, because it records GitHub as the committer.
+Changes land by rebasing and fast-forwarding `main` from the command line. GitHub's merge button is not
+used, because it makes GitHub the committer.
 
 ## Before you push
 
@@ -41,6 +41,5 @@ button is not used, because it records GitHub as the committer.
 - [ ] New mutable fields say what guards them
 - [ ] No new dependency in `shale-core`
 
-The rules behind this list are in
-[`documentation/conventions/`](documentation/conventions/). If one is unclear, fix the rule in its own
-`docs` commit.
+The [principles](documentation/conventions/principles.md) give the reasons. If a rule is unclear, fix the
+rule in its own `docs` commit.

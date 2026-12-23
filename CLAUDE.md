@@ -4,7 +4,7 @@ I use AI tools on this project, and these are the rules they follow here. People
 [`CONTRIBUTING.md`](CONTRIBUTING.md), which has the setup, the commands and the workflow.
 
 **Shale is an LSM storage engine written from scratch in Java.** The implementation is the product, so
-a library that already does the job is never the answer in `shale-core`.
+never replace a part of `shale-core` with a library.
 
 ## Before editing
 
