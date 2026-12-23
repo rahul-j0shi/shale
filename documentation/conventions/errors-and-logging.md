@@ -39,7 +39,7 @@ compaction pipeline add noise without adding safety.
 
 - **Never catch and continue on corruption.** No `catch (CorruptionException e) { skip }`.
   Recovery policy is decided by the caller through an explicit `RecoveryPolicy`, never
-  by a `catch` block deep in a reader. (See `CLAUDE.md` N4.)
+  by a `catch` block deep in a reader. (See [principle N4](principles.md).)
 - **Never catch `Exception` or `Throwable`** except at a background-thread boundary,
   where you mark the engine failed and rethrow-or-log. Never swallow `InterruptedException`
   — restore the interrupt flag and propagate.

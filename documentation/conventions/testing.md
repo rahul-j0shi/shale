@@ -116,7 +116,7 @@ fifty runs, you cannot tell a real durability bug from test noise, and the natur
 response — rerunning until green — trains you to ignore the exact signal you built the
 suite to produce.
 
-- **No `Thread.sleep`, anywhere.** (`CLAUDE.md` N8.) Time comes from an injected
+- **No `Thread.sleep`, anywhere.** ([Principle N8](principles.md).) Time comes from an injected
   `Clock`; tests use a manual clock they advance explicitly.
 - **No wall-clock timeouts as assertions.** Never "this should finish within 5 seconds".
 - **Every random source is seeded**, the seed is derived from a single test-run seed,
@@ -167,7 +167,7 @@ sentences in `@DisplayName` that duplicate the method name.
 
 - **Every bug fix begins with a failing test**, committed together with the fix, and the
   commit body states that the test fails without it.
-- **Never disable, skip, or weaken a test to get a green build.** (`CLAUDE.md` N7.)
+- **Never disable, skip, or weaken a test to get a green build.** ([Principle N7](principles.md).)
   A quarantined test is a deleted test with extra steps.
 - **Never regenerate a golden file to make a test pass.**
   (`on-disk-formats.md` §4.)

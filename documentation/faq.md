@@ -328,7 +328,7 @@ The comparison exists to tell "slow" from "reasonable for a hand-written engine"
 SQL layer on top of RocksDB could not report which SSTables a query touched, or which fsync a
 commit shared.
 
-**Hand-writing is the rule** (CLAUDE.md N1): every core mechanism is written from first principles,
+**Hand-writing is the rule** ([principle N1](conventions/principles.md)): every core mechanism is written from first principles,
 with its source cited beside the code. The [charter](roadmap/charter.md) has the full argument.
 
 ### How big is it?

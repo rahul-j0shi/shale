@@ -50,7 +50,7 @@
     <module name="RegexpSinglelineJava">
       <property name="format" value="Thread\.sleep\("/>
       <property name="message"
-                value="No Thread.sleep, including in tests. Inject a Clock. See CLAUDE.md N8."/>
+                value="No Thread.sleep, including in tests. Inject a Clock. See principles.md N8."/>
       <property name="ignoreComments" value="true"/>
     </module>
 
@@ -71,7 +71,7 @@
     <module name="RegexpSinglelineJava">
       <property name="format" value="@Disabled|@Ignore"/>
       <property name="message"
-                value="Do not disable tests. Fix or delete. See CLAUDE.md N7."/>
+                value="Do not disable tests. Fix or delete. See principles.md N7."/>
       <property name="ignoreComments" value="true"/>
     </module>
 

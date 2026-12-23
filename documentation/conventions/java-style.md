@@ -11,7 +11,7 @@ Naming is covered separately in `naming.md`.
 
 ## 1. Dependency allowlist
 
-The prime directive (see `CLAUDE.md` §1) is that core mechanisms are hand-written.
+The prime directive ([principle N1](principles.md)) is that core mechanisms are hand-written.
 This is the enforcement mechanism.
 
 **`shale-core` runtime dependencies: none.** The engine compiles against the JDK and
@@ -149,7 +149,7 @@ Every core type carries:
 ```
 
 The four required elements: what it is, **Threading**, **Ownership**, and a citation
-with any deviation called out. The citation requirement (`CLAUDE.md` N9) is what turns
+with any deviation called out. The citation requirement ([principle N9](principles.md)) is what turns
 this repository from code into a readable study of the field.
 
 ---
