@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+#
+# Runs scripts/check-commits.sh on what is about to be pushed.
+# Enable once per clone: git config core.hooksPath .githooks
+#
+set -euo pipefail
+
+root="$(git rev-parse --show-toplevel)"
+remote="$1"
+zero="0000000000000000000000000000000000000000"
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue # deleting a branch
+  case "$remote_ref" in
+    refs/heads/*) branch="${remote_ref#refs/heads/}" ;;
+    *) continue ;; # tags carry no new rules
+  esac
+  if [ "$remote_sha" = "$zero" ] || ! git cat-file -e "$remote_sha" 2>/dev/null; then
+    range="refs/remotes/$remote/main..$local_sha"
+  else
+    range="$remote_sha..$local_sha"
+  fi
+  bash "$root/scripts/check-commits.sh" "$range" "$branch"
+done

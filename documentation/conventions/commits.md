@@ -44,8 +44,8 @@ Conventional Commits, with project-specific scopes and trailers.
 
 Scopes mirror packages and modules, so `git log --grep 'compaction'` is useful:
 
-`wal`, `memtable`, `sstable`, `compaction`, `filter`, `manifest`, `iterator`, `cache`,
-`mvcc`, `recovery`, `key`, `coding`, `api`, `bench`, `docs`, `build`.
+`api`, `engine`, `wal`, `memtable`, `sstable`, `compaction`, `filter`, `manifest`, `iterator`,
+`env`, `key`, `coding`, `recovery`, `bench`, `docs`, `build`.
 
 ShaleDB (ADR-0013): `record`, `catalog`, `sql`, `plan`, `exec`, `txn`, `cost`, `pgwire`,
 `demo`.
@@ -75,7 +75,6 @@ Reversible: no — on-disk footer layout
 Benchmark: readrandom 412k → 596k ops/s (JMH, 3 forks, see bench/0031)
 ADR: 0007
 Refs: leveldb table_format.md; Database Internals ch. 7
-Co-Authored-By: Claude <noreply@anthropic.com>
 ```
 
 | Trailer | Required when |
@@ -92,6 +91,11 @@ Install the template so these are in front of you:
 ```bash
 git config commit.template .gitmessage
 ```
+
+**What is a gate.** `scripts/check-commits.sh` rejects a commit whose author or committer is not
+the repository owner, one that carries an AI tool's co-author or session trailer, a malformed
+subject, a merge commit, and a branch name outside §5.1. CI runs it, and so does the pre-push hook
+once `git config core.hooksPath .githooks` is set.
 
 ---
 
@@ -117,7 +121,7 @@ prints, `.orig`/`.rej` files, IDE directories, or benchmark output.
 
 ## 4. The `perf` rule
 
-A `perf` commit without a `Benchmark:` trailer will be rejected. The trailer must give
+A `perf` commit without a `Benchmark:` trailer does not land. The trailer must give
 before/after numbers, the harness, and enough configuration to reproduce.
 
 This exists because a storage engine offers infinite plausible-looking optimisations,
@@ -176,7 +180,9 @@ encoding, or the module graph — does **not** open with code. It opens with the
 3. Stay current by **rebasing onto `main`**, never by merging `main` in — the history
    must read linearly. Milestone branches may be long-lived; rebase them often.
 4. Integrate only when green: `./gradlew build` and `crashTest` pass on the branch tip.
-5. Delete the branch once it has landed. Stale branches are noise.
+5. Land it by fast-forwarding `main` from the command line. GitHub's merge button is not used,
+   because it records GitHub as the committer.
+6. Delete the branch once it has landed. Stale branches are noise.
 
 Tag milestone completions on `main`: `m06-compaction`, and add a short entry to
 `CHANGELOG.md`. Those tags are the checkpoints you will demo from.

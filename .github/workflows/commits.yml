@@ -1,0 +1,36 @@
+# Rejects a branch whose commits break documentation/conventions/commits.md: a wrong author or
+# committer, an assistant trailer, a malformed subject, a merge commit, or a bad branch name.
+name: commits
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # A pull request checks out GitHub's own merge commit by default, whose committer is
+      # GitHub. The branch head is what the rules are about.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Check the pull request
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          BRANCH: ${{ github.head_ref }}
+        run: bash scripts/check-commits.sh "$BASE..HEAD" "$BRANCH"
+
+      - name: Check the push to main
+        if: github.event_name == 'push' && !github.event.forced
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: bash scripts/check-commits.sh "$BEFORE..HEAD" main
