@@ -13,6 +13,9 @@ There are good storage engines already, but the well-known ones are large, so it
 work. Shale exists to show it. It is small enough for one person to read all of it: about 2,000 lines,
 written from scratch in the programming language Java.
 
+**For programmers:** Shale is a log-structured merge (LSM) storage engine in Java 25, with no runtime
+dependencies. It belongs to the same family as LevelDB and RocksDB.
+
 > **Not ready for real data yet.** Shale can save things, find them, and get them back after a program
 > crashes. But it has [12 known faults](documentation/bug-log.md#open-defects), and two of them can lose
 > saved data without a warning. Fixing them comes next.
