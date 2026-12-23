@@ -1,7 +1,17 @@
 # Contributing
 
-Shale is a personal project. Questions, bug reports and corrections are welcome as issues. Data loss is
-the most useful thing to report: include the steps, and the database directory if you can.
+Shale is Rahul's personal project, and help is welcome.
+
+## Found a problem, or have a question?
+
+You do not need to write code. Write a message on the project's
+[issues page](https://github.com/rahul-j0shi/shale/issues), and say what you did and what happened. You
+need a free GitHub account for that. If Shale lost something that you saved, please tell us, because that
+matters most.
+
+Everyone can read these messages. So do not attach files from Shale if they hold anything private.
+
+The rest of this page is for people who want to change the code.
 
 ## Set up
 
@@ -15,29 +25,31 @@ source scripts/env.sh                        # once per shell
 ```
 
 On macOS or ARM, install a JDK 25, set `JAVA_HOME`, and skip `bootstrap.sh` and `env.sh`. Everything
-the scripts install lives in `.tools/`, so deleting that folder removes it.
+the scripts install goes in `.tools/`, so deleting that folder removes it.
 
 ## Make a change
 
-1. Find the work. The [plan](documentation/roadmap/completion-plan.md#10-status) lists milestones in
-   order, and the first unfinished one is next.
-2. Cut a branch from `main` with a name such as `m06/leveled-compaction` or `fix/wal-torn-tail`.
-   [Commits and branches](documentation/conventions/commits.md) has the pattern.
-3. If the change touches bytes on disk, the public API or the module graph, write a
-   [decision record](documentation/adr/README.md) first.
-4. Write a test that fails, then the change.
-5. Run `./gradlew build crashTest`.
-6. Rebase on `main`, push the branch and open a pull request.
+1. **Choose the work.** The [plan](documentation/roadmap/completion-plan.md#10-status) lists it in order.
+   The first unfinished milestone is next.
+2. **Start a branch** from `main`, with a name such as `m06/leveled-compaction` or `fix/wal-torn-tail`.
+   [Commits and branches](documentation/conventions/commits.md) explains the names.
+3. **Write down a big decision first.** If the change touches bytes on disk, the public API or the module
+   graph, it needs a [decision record](documentation/adr/README.md).
+4. **Write a test that fails, then the change that makes it pass.** That shows the test really catches the
+   problem.
+5. **Run the checks:** `./gradlew build crashTest`.
+6. **Open a pull request** after rebasing on `main`.
 
-Changes land by rebasing and fast-forwarding `main` from the command line. GitHub's merge button is not
-used, because it makes GitHub the committer.
+The owner lands each change from the command line, by rebasing and fast-forwarding `main`. GitHub's merge
+button is not used, because it records GitHub as the committer.
 
 ## Before you push
 
 - [ ] `./gradlew build crashTest` passes
 - [ ] A fix includes a test that fails without it
 - [ ] A claim about durability has a crash test
-- [ ] A change to bytes on disk bumps the version, updates `format.md` and adds a golden file
+- [ ] A change to bytes on disk raises the version, updates `format.md` and adds a golden file, which is a
+      saved example that every later version must still read
 - [ ] New mutable fields say what guards them
 - [ ] No new dependency in `shale-core`
 
