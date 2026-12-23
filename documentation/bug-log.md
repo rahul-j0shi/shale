@@ -22,7 +22,7 @@ shown, and the plan step that fixes it. When the fix lands, its row is replaced 
 below, giving: the finding, the fixing commit, the regression command and its output, and the
 limitation that remains.
 
-These came from an external engineering review of `main` at `c66adea` (five rounds, 2026-10-08/09).
+These came from an external engineering review of `main` at `acde019` (five rounds, 2026-10-08/09).
 Its findings are numbered SH-01 to SH-18. Measurements and presentation findings are not defects;
 the [completion plan §11](roadmap/completion-plan.md#11-the-october-2026-engineering-review-where-each-finding-is-closed)
 gives every finding's owner.
@@ -91,7 +91,7 @@ nothing, and the WAL golden test would have failed on any fresh checkout.
 - a negation rule in `.gitignore` re-includes everything under the golden resources directory;
 - CI (below) now builds from a clean checkout on every push, so a missing fixture fails the build.
 
-**Fix:** `15701c4`.
+**Fix:** `0e6f510`.
 
 ## B2 — A rule enforced only by a lint (M0–M4)
 
@@ -114,7 +114,7 @@ enforced.
   library and its transitive dependency.
 - `.github/workflows/build.yml` runs `build` and `crashTest` on every push, on a clean JDK 25.
 
-**Fix:** `0ddafc9`.
+**Fix:** `7a2ee18`.
 
 ## B1 — A crash test that could fail with the wrong message (M1)
 
@@ -133,4 +133,4 @@ catch — recovery inventing data — would have looked like a bug in the test.
 **Guard:** an explicit size-bound assertion before the prefix comparison. Every failure mode now
 reports what it is: wrong content, wrong order, or too many records.
 
-**Fix:** `e54ba8d`.
+**Fix:** `9449001`.

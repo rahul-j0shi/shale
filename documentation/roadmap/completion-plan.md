@@ -2,7 +2,7 @@
 
 **Status:** the working plan of record (2026-09-26; every milestone plan critiqued and rewritten
 to implementation level on 2026-09-27; **M4.5 inserted and M5–M8 amended on 2026-10-10** after the
-October 2026 engineering review, §11). **Starts from:** `main` at `c66adea`: M0–M4 complete,
+October 2026 engineering review, §11). **Starts from:** `main` at `acde019`: M0–M4 complete,
 `./gradlew build crashTest` green on JDK 25 (161 tests). **Why and what:** the
 [charter](charter.md) and [ADR-0013](../adr/0013-shaledb-see-through-database.md).
 
@@ -244,7 +244,7 @@ demonstrations. They are the claim.
 
 ## 11. The October 2026 engineering review: where each finding is closed
 
-An external review of `main` at `c66adea` (five rounds, 2026-10-08/09) recorded 18 findings,
+An external review of `main` at `acde019` (five rounds, 2026-10-08/09) recorded 18 findings,
 `SH-01` to `SH-18`. They are defects, unproven guarantees, measurements and presentation issues;
 **the count is not a bug count**. Each finding has exactly one owner below, so none is open
 without a place to close it. The reproduced defects' evidence is kept in the bug log's

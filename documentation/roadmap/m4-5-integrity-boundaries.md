@@ -1,7 +1,7 @@
 # M4.5 — Integrity boundaries: implementation plan
 
 **Status:** next to implement. It was inserted before M5 on 2026-10-10, in response to the
-October 2026 engineering review. Baseline green on JDK 25 at `c66adea` (161 tests).
+October 2026 engineering review. Baseline green on JDK 25 at `acde019` (161 tests).
 **Depends on:** M4. **ADR:** [0024](../adr/0024-recovery-integrity-boundaries.md), already
 `Accepted`; this plan implements it. **Next:** [M5](m5-manifest-and-recovery.md).
 **Estimate:** 2–3 focused weeks, in 8 steps (Steps 0–7).

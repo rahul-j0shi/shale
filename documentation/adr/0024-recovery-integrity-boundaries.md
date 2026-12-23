@@ -9,7 +9,7 @@
 
 ## Context
 
-An external engineering review of `main` at `c66adea` (2026-10-08/09, five rounds) reproduced two
+An external engineering review of `main` at `acde019` (2026-10-08/09, five rounds) reproduced two
 distinct one-bit changes to a WAL fragment header that make `Shale.open` succeed with **every
 acknowledged `SYNC` write missing**, and then delete the WAL that held them:
 
