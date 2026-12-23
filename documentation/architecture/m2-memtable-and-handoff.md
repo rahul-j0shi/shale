@@ -1,7 +1,7 @@
 # M2 as-built — the skiplist memtable and the active → immutable handoff
 
 The detail behind the boxes added at M2 in the
-[README overview](../../README.md#architecture). Everything here is in
+[README overview](../../README.md#how-it-works). Everything here is in
 the code at tag `m2-skiplist`; see the [changelog entry](../../CHANGELOG.md#m2--skiplist-memtable-and-immutable-handoff--m2-skiplist), the decision
 in [ADR-0009](../adr/0009-skiplist-memtable.md).
 

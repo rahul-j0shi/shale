@@ -1,7 +1,7 @@
 # M3 as-built — the SSTable format and flush
 
 The detail behind the boxes added at M3 in the
-[README overview](../../README.md#architecture). Everything here is in the
+[README overview](../../README.md#how-it-works). Everything here is in the
 code at tag `m3-sstable`; see the [changelog entry](../../CHANGELOG.md#m3--sstable-write-and-flush--m3-sstable), the decision in
 [ADR-0010](../adr/0010-sstable-block-table-format.md), and the byte-level spec in
 [`sstable/format.md`](../../shale-core/src/main/java/dev/shale/sstable/format.md).

@@ -6,6 +6,12 @@ October 2026 engineering review, §11). **Starts from:** `main` at `c66adea`: M0
 `./gradlew build crashTest` green on JDK 25 (161 tests). **Why and what:** the
 [charter](charter.md) and [ADR-0013](../adr/0013-shaledb-see-through-database.md).
 
+> **Changed on 2026-12-23: the engine comes first.** The next release is the storage engine on its
+> own: M4.5 to M8, then a study of write stalls, off-heap memory and filter sizing. The SQL layer
+> (D1 to D7) becomes a later, optional phase. M6 will build one compaction picker that each level
+> can set anywhere between leveled and tiered, instead of two separate ones. The sections below
+> still describe the earlier plan and will be rewritten to match.
+
 This page orders everything left to build. Pick up the first milestone in §10 that is not ✅ and
 follow its plan. **Every plan uses one template:**
 - where the code will be at its start;

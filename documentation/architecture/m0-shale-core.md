@@ -1,7 +1,7 @@
 # M0 as-built — `shale-core` type graph and model harness
 
 The detail behind the built (green) boxes in the
-[README overview](../../README.md#architecture). Everything here
+[README overview](../../README.md#how-it-works). Everything here
 is in the code at tag `m0-skeleton`; see the [changelog entry](../../CHANGELOG.md#m0--skeleton-and-interfaces--m0-skeleton).
 
 M0's one sentence: **the engine's contracts are locked and provable before any storage

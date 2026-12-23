@@ -1,7 +1,7 @@
 # M1 as-built — WAL, durability, and the in-memory map
 
 The detail behind the built (green) boxes added at M1 in the
-[README overview](../../README.md#architecture). Everything here is
+[README overview](../../README.md#how-it-works). Everything here is
 in the code at tag `m1-wal`; see the [changelog entry](../../CHANGELOG.md#m1--write-ahead-log--m1-wal), the
 decisions in [ADR-0007](../adr/0007-wal-block-log-format.md) (block-log format) and
 [ADR-0008](../adr/0008-durability-and-clock.md) (durability + clock), and the byte-level spec in

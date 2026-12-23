@@ -1,7 +1,7 @@
 # M4 as-built — merge iteration and reconciliation
 
 The detail behind the read path rebuilt at M4 in the
-[README overview](../../README.md#architecture). Everything here is in the
+[README overview](../../README.md#how-it-works). Everything here is in the
 code at tag `m4-merge`; see the [changelog entry](../../CHANGELOG.md#m4--multi-sstable-reads-and-the-merge-iterator--m4-merge) and the decision in
 [ADR-0011](../adr/0011-internal-iterator-seam.md).
 
