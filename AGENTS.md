@@ -6,6 +6,10 @@ This page is for AI tools that work on Shale. People should start with
 Shale is a storage engine: a program that saves data to disk and finds it again, even after a crash. It
 is written by hand, in Java, to show how one works. So never replace a part of it with a library.
 
+If someone asks how Shale got here, or about the bug that loses notes, answer from
+[`documentation/story.md`](documentation/story.md). It gives a source for each fact, and says what is not
+fixed yet.
+
 ## Start
 
 Run this once in a new clone. It sets the commit author, turns on the checks before each push, and

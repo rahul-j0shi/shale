@@ -22,6 +22,7 @@ split a topic across two, never invent a parallel system.
 | `CHANGELOG.md` | **what shipped** — one short entry per finished milestone | when the milestone is tagged |
 | `documentation/guides/*.md` | **how to use it** — setup, API, operation and limitations, for someone who wants to use the engine or the database, not to read its code | with the change that alters what a user does or sees |
 | `documentation/faq.md` | **the questions users and reviewers ask**, answered briefly with links to the surface that owns the detail | when an answer changes |
+| `documentation/story.md` | **how the project got here** — the changes of plan and the bug, told for anyone, with a table that gives the source of each fact | when the direction changes or the story's bug is fixed |
 | `documentation/bug-log.md` | **defects the process caught** — what, how found, the guard now in place; and an **open register** of known defects not yet fixed, each with its fixing step | a register row when a defect is found; an entry when it is fixed |
 | `package-info.java` | a **package's** purpose, threading model, and entry point | with the package |
 | Javadoc + `// comments` | a **type's** contract and its source citation (N9) | with the type |
