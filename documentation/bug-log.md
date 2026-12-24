@@ -22,9 +22,10 @@ shown, and the plan step that fixes it. When the fix lands, its row is replaced 
 below, giving: the finding, the fixing commit, the regression command and its output, and the
 limitation that remains.
 
-These came from an external engineering review of `main` at `acde019` (five rounds, 2026-10-08/09).
-Its findings are numbered SH-01 to SH-18. This table is the only list of the 12 defects.
-The other six findings are measurements, wrong claims and test gaps, and they are in the
+This table is the only list of the 13 open defects. Twelve came from an external engineering review of
+`main` at `acde019` (five rounds, 2026-10-08/09), and we found B5 later. The review's findings are
+numbered SH-01 to SH-18. The six that are not defects are measurements, wrong claims and
+test gaps, and they are in the
 [completion plan §11](roadmap/completion-plan.md#11-the-october-2026-engineering-review-where-each-finding-is-closed).
 
 **Why the process missed them.**
@@ -47,6 +48,7 @@ The other six findings are measurements, wrong claims and test gaps, and they ar
 | SH-14 | A 24-byte block claims 1,073,741,825 restart points; the offset arithmetic overflows and the block parses. | restart count `0x40000001` | M4.5 Step 6 |
 | SH-15 | A footer whose index handle points at the (valid, empty) metaindex is accepted; the reopened table exposes no data. A crafted multi-field rewrite, not a one-bit fault. | footer re-encoded with CRCs intact | M4.5 Step 6 |
 | SH-16 | Malformed handle sizes escape as `ArrayIndexOutOfBoundsException` or `ArithmeticException` instead of `CorruptionException` (N4). | index size −1, and 2^32 | M4.5 Step 6 |
+| B5 | A key or value length in an SSTable block is narrowed to 32 bits before it is checked, so 2^32 + 13 is read as 13. It needs a block with a right checksum and a wrong length, so a damaged disk alone does not cause it. Other lengths escape as `NegativeArraySizeException`, `OutOfMemoryError` or `ArrayIndexOutOfBoundsException`. | a hand-built block, December 2026 | M4.5 Step 6 |
 
 ## B4 — A guide that promised more than the engine kept (M4)
 

@@ -85,7 +85,7 @@ The attack is real. Shale's own code runs inside the page, on the visitor's phon
 
 ## Close the cracks · 6 days
 
-The crack has one cause. In front of each entry in the log, Shale writes a small label that says how long the entry is. Shale trusts that label without checking it. The next three steps add the check. They fix four of the 12 known faults.
+The crack has one cause. In front of each entry in the log, Shale writes a small label that says how long the entry is. Shale trusts that label without checking it. The next three steps add the check. They fix four of the 13 known faults.
 
 An earlier attempt already found most of the answers. We write the code again, cleanly, and use the earlier attempt to check our work.
 

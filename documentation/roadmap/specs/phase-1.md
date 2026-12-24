@@ -3,13 +3,13 @@
 > Each step says what to do and why in plain words, then gives the details for whoever builds it.
 > [What is next](../next.md) · [Words and codes](README.md)
 
-**In short:** Shale could lose or damage data in 12 known ways. Phase 0 fixes four of them, and this phase fixes the other eight. Then it builds tests that break Shale on purpose, thousands of times, to show that nothing gets lost any more. About 37 days of work.
+**In short:** Shale could lose or damage data in 13 known ways. Phase 0 fixes four of them, and this phase fixes the other nine. Then it builds tests that break Shale on purpose, thousands of times, to show that nothing gets lost any more. About 37 days of work.
 
 **Finished when:** no known fault is left, and the tests print how many crashes Shale survived.
 
 Words such as *log*, *sync* and *flush* are explained in [Words and codes](README.md).
 
-The [bug log](../../bug-log.md#open-defects) lists the 12 faults.
+The [bug log](../../bug-log.md#open-defects) lists the 13 faults.
 
 Follow this page from top to bottom. It starts with step 1.10, because 1.7 to 1.9 moved to Phase 0.
 
@@ -159,7 +159,7 @@ Work through the [cleanup list](cleanup-list.md), one commit per package, commen
 
 ## Part C: fix the other faults · 17 days
 
-Eight of the 12 known faults are left. These steps fix them, in the new, smaller files. As before, we write the code fresh and check it against the earlier attempt.
+Nine of the 13 known faults are left. These steps fix them, in the new, smaller files. As before, we write the code fresh and check it against the earlier attempt.
 
 The rules for using PR #5 are the ones under "Close the cracks" in Phase 0.
 
@@ -168,7 +168,7 @@ The rules for using PR #5 are the ones under "Close the cracks" in Phase 0.
 Each of Shale's data files (the sheets in the clerk's cabinet) is built like a book. First come the pages, then an index, then one last line. Shale reads the last line first, because it says where the index starts. If that line is damaged, Shale looks in the wrong place. This step checks that all the parts fit together exactly, with no gap and no overlap.
 
 A table's parts must fit together exactly: data blocks in rising order, then the metaindex, then the index, then the footer, with no gaps between the last three.
-- **Start from:** M4.5 Step 6. Closes SH-14, SH-15 and SH-16. The format does not change.
+- **Start from:** M4.5 Step 6. Closes SH-14, SH-15, SH-16 and B5. The format does not change.
 - **Files:** `Block`, `BlockHandle`, `Footer`, `SSTableReader`.
 - **One more fault, not in the bug log yet:** `Block.parseEntryAt` turns three lengths into an `int` without checking them, and `firstKeyAtRestart` does the same with one. A key length of 2³² + 9 is read as 9, with no error. Other bad lengths throw `NegativeArraySizeException`, or run out of memory. Add it to the bug log, and use the rule from 1.8. The block's checksum catches accidental damage first, so this matters for a block that was written wrongly.
 - **A mistake in the M4.5 plan, §2.4:** it says that an empty block has restart count 0. `BlockBuilder` writes 1, with one restart at offset 0, and `format.md` agrees. Every table holds such a block today. With the plan's rule, Shale would refuse its own tables. The right rule: the count is at least 1, and a block with no entries has exactly one restart, at 0. Correct the plan.

@@ -143,7 +143,7 @@ test decodes it and asserts the logical contents.
 time, until every byte has had its turn. Each time, the reader must refuse the table or still return
 the same contents. No test here yet flips a single bit, removes bytes from the end, or builds a table
 whose checksums are right but whose structure is wrong. That last kind can get through today
-([bug log](../../../../../../../documentation/bug-log.md#open-defects), SH-14 to SH-16).
+([bug log](../../../../../../../documentation/bug-log.md#open-defects), SH-14 to SH-16 and B5).
 
 ## 8. Rationale
 

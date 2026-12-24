@@ -17,7 +17,7 @@ written from scratch in the programming language Java.
 dependencies. It belongs to the same family as LevelDB and RocksDB.
 
 > **Not ready for real data yet.** Shale can save things, find them, and get them back after a program
-> crashes. But it has [12 known faults](documentation/bug-log.md#open-defects), and two of them can lose
+> crashes. But it has [13 known faults](documentation/bug-log.md#open-defects), and two of them can lose
 > saved data without a warning. Fixing them comes next.
 
 ## How it works
