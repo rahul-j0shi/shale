@@ -10,11 +10,8 @@ dependencies {
     testImplementation(libs.jqwik)
 }
 
-// N1, enforced rather than asserted. Checkstyle's IllegalImport catches a banned import at
-// the point of writing, but it cannot see a dependency added to this file — and "the engine
-// depends on nothing but the JDK" is the one claim the whole project rests on. This resolves
-// the runtime graph and fails if anything at all is on it. Wired into `check`, so `build`
-// runs it locally and in CI.
+// The engine depends on nothing but the JDK. Checkstyle sees a banned import, but not a dependency
+// added to this file, so this check resolves the runtime graph and fails if anything is on it.
 val runtimeDependencyNames =
     configurations.named("runtimeClasspath").flatMap { configuration ->
         provider {
@@ -24,8 +21,8 @@ val runtimeDependencyNames =
         }
     }
 
-val verifyNoRuntimeDependencies by
-    tasks.registering {
+val verifyNoRuntimeDependencies =
+    tasks.register("verifyNoRuntimeDependencies") {
         group = "verification"
         description = "Asserts N1: shale-core resolves zero runtime dependencies."
         val names = runtimeDependencyNames
