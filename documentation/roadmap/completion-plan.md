@@ -244,37 +244,25 @@ demonstrations. They are the claim.
 
 An external review of `main` at `acde019` (five rounds, 2026-10-08/09) recorded 18 findings,
 `SH-01` to `SH-18`. They are defects, unproven guarantees, measurements and presentation issues;
-**the count is not a bug count**. Each finding has exactly one owner below, so none is open
-without a place to close it. The reproduced defects' evidence is kept in the bug log's
-[open-defect register](../bug-log.md#open-defects).
+**the count is not a bug count**. The 12 defects are listed in one place, the bug log's
+[open defects](../bug-log.md#open-defects), each with the step that fixes it. The other six findings
+are below.
 
 | Id | Kind | Finding, in brief | Closed by |
 |---|---|---|---|
-| SH-01 | defect | writes accepted after a failed flush; `get` and `scan` then disagree after reopen | M5 §2.6 failed state, regression in M5 Step 7 |
-| SH-02 | defect | a failed `open` leaks the table handles it already opened | M5 §2.3 open rollback, Step 7 |
 | SH-03 | wrong claim | the guide promised cursor snapshots | claim corrected in docs (2026-10-10) and Javadoc (M4.5 Step 1); real snapshots M7 Step 4 |
-| SH-04 | wrong claim + gap | `SYNC` called power-loss safe without directory syncs | claim corrected in docs (2026-10-10); directory syncs M5 Step 4; simulated in M5 Step 8 |
 | SH-05 | test gap | tests cover narrower failures than the claims (and the WAL had no bit-flip test) | M4.5 Steps 4–5 (framing matrices); M5 Step 8 (composed failure histories, metamorphic runs) |
 | SH-06 | presentation | the README led with planned SQL; the charter overstated "only owners can attribute cost"; a CockroachDB example used RocksDB, not Pebble | corrected in docs (2026-10-10) |
 | SH-07 | measurement | restart, read fan-out, narrow-scan allocation and flush-tail costs are unmeasured | M5.5 Step 2 (baseline); M8 E5, E8 |
-| SH-08 | **P0 defect** | `FULL`→`ZERO` bit: open succeeds empty and deletes the WAL | M4.5 Step 3 (v1 rule), Step 4 (v2 header CRC) |
-| SH-09 | defect | seven-digit file names written but never read back | M5 Step 4 (numeric names, rollover regression) |
-| SH-10 | defect | a cursor whose construction fails keeps its table pins | M5 Step 7 (adopted-Version rollback, regression) |
-| SH-11 | defect | an overflowing 10-byte varint decodes as 0 | M4.5 Step 3 |
 | SH-12 | measurement | recovery replays every WAL into one memtable; no memory budget | M8 E8 (measure, then retain, change or defer) |
-| SH-13 | defect | a 2^32 + 9 key length narrows to 9 | M4.5 Step 3 |
-| SH-14 | defect | a restart count overflows the offset arithmetic | M4.5 Step 6 |
-| SH-15 | defect | a footer can alias the metaindex as the index | M4.5 Step 6 |
-| SH-16 | defect | bad handle sizes escape as `ArithmeticException` or `ArrayIndexOutOfBoundsException` | M4.5 Step 6 |
 | SH-17 | measurement | an empty scan or a missing key reads one block per table | M5.5 Step 2 (baseline counts); M6 Step 2 (range selection for `get` *and* `scan`); M7 Step 5 (counters) |
-| SH-18 | **P0 defect** | a length bit makes a damaged header look like a torn tail: open succeeds empty and deletes the WAL | M4.5 Steps 4–5 (ADR-0024) |
 
 **How a finding's status changes.** It moves only with evidence, in this form: *work step →
 finding ids → commit → command and its output → remaining limitation*.
 - "Fixed" means the behaviour changed and the named regression passes.
 - A decision or a measurement is "decided" or "measured", never "fixed".
-- A finding closes in the bug log (defects) or in its milestone's changelog entry (measurements),
-  and its row here gets the commit.
+- A defect closes in the bug log. A measurement closes in its milestone's changelog entry, and its
+  row here gets the commit.
 
 **Two levels of completion.** A step is done when its named regressions and controls pass and
 its limits are written down. A milestone is done only by its acceptance gates. Closing a finding

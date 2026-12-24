@@ -23,9 +23,9 @@ below, giving: the finding, the fixing commit, the regression command and its ou
 limitation that remains.
 
 These came from an external engineering review of `main` at `acde019` (five rounds, 2026-10-08/09).
-Its findings are numbered SH-01 to SH-18. Measurements and presentation findings are not defects;
-the [completion plan §11](roadmap/completion-plan.md#11-the-october-2026-engineering-review-where-each-finding-is-closed)
-gives every finding's owner.
+Its findings are numbered SH-01 to SH-18. This table is the only list of the 12 defects.
+The other six findings are measurements, wrong claims and test gaps, and they are in the
+[completion plan §11](roadmap/completion-plan.md#11-the-october-2026-engineering-review-where-each-finding-is-closed).
 
 **Why the process missed them.**
 - **SH-08 and SH-18:** `wal/format.md` claimed a bit-flip test at every offset for the WAL; none
