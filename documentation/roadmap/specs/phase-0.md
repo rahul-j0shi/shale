@@ -79,7 +79,7 @@ The attack is real. Shale's own code runs inside the page, on the visitor's phon
   - With 12 notes, each saved with `SYNC`, today's code gives 3,992 flips and 101 losses. Get the same.
   - Run the JavaScript in CI too. It must give the same result as Java for every single bit.
   - CI draws the picture again and fails if the saved one is out of date.
-- **README then:** the picture and a link to the page at the top, and "What comes next" in the new order.
+- **README then:** the picture and a link to the page at the top.
 - **Done when:** the page works on a real phone. The prototype was never tried on one.
 - **Branch:** `build/crack-page`
 
@@ -139,6 +139,7 @@ The crack page shows whether it worked. In a new log, no square may glow red any
 
 One short article tells the story: how a picture made the fault visible, and how it was closed. You choose where it gets posted.
 
+- **Start from:** [the story of Shale](../../story.md).
 - **Build:** about 800 words, with the picture before and after, both counts, the cause, and a link to the test.
 - **Say the limits too:** one bit at a time, in one small file. If one bit is bad, Shale now refuses to open until someone repairs the log (1.10).
 - **Do not claim** that Shale is better than another database.

@@ -42,7 +42,8 @@ latency of SQL statements.
 engine would give per-layer fragments, joined from the outside, across codebases no one reads end
 to end. Owning every layer is what makes attribution exact *and* short enough to explain. It is
 not a technical necessity. Building each layer is also the learning, and that is a reason in its
-own right here, not an excuse (CLAUDE.md §1).
+own right here, not an excuse
+([ADR-0002](../adr/0002-hand-write-core-mechanisms.md)).
 
 **Exact versus estimated.** A statement's synchronous work — probes, blocks read, WAL bytes, the
 shared fsync — is counted exactly. The compaction work it defers is shared by many statements, so

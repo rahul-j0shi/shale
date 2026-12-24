@@ -151,7 +151,7 @@ difference between a reproducible bug and a heisenbug. The tie-break carries no 
 
 **On `java.util.PriorityQueue` and N1.** N1 requires the project's *subjects* to be hand-written and
 lists them: skiplists, bloom filters, serialisation frameworks, compression codecs, SQL parsers and
-query engines. A priority queue is on none of them, and CLAUDE.md permits JDK structures that are not a
+query engines. A priority queue is on none of them, and principle N1 permits JDK structures that are not a
 project subject. The subject here is merge-iteration — the seek-per-source, the pop-step-push cycle,
 the reconciliation above it — and all of that is written out. ADR-0011 records this as a judgment
 call about where N1's boundary falls; a hand-written binary heap would be contained entirely within

@@ -134,7 +134,8 @@ silently lose acknowledged writes. Use it to learn, to experiment, or to read.
 
 ## Using ShaleDB
 
-*ShaleDB is planned (D1–D7). These answers describe the design its plans fix, and each names the
+*ShaleDB is a later, optional phase: the engine comes first
+([ADR-0025](adr/0025-engine-first.md)). These answers describe the design its plans fix, and each names the
 milestone that delivers it.*
 
 ### How will I connect to it?
@@ -334,7 +335,8 @@ with its source cited beside the code. The [charter](roadmap/charter.md) has the
 ### How big is it?
 
 At M4:
-- about 3,300 lines of engine code;
+- about 3,300 lines in the engine's source files, about 2,000 of them code and the rest comments and
+  blank lines;
 - about 4,100 lines of tests, 161 in total.
 
 The finished system is planned at a size one person can read end to end, and that is part of the

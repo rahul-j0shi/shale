@@ -2,7 +2,7 @@
 
 [project-scope.md](project-scope.md) draws the **complete project scope** — the whole system,
 built and planned, in four overview diagrams (modules, the engine, the database layer, verification).
-The top-level [README](../../README.md) keeps only the status table and the module graph.
+The top-level [README](../../README.md) explains the engine in plain words.
 
 This folder holds the finer-grained **as-built** designs: the actual types and flows that
 exist in the code, milestone by milestone. Unlike the roadmap (which describes intent) these

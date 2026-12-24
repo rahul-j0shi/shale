@@ -137,7 +137,7 @@ estimates, or roughly half that at the M0–M4 pace. With every cut in §8 taken
 9. `./gradlew build crashTest` green (plus `soakTest` from M6). Merge, tag, delete the branch.
 10. Update §10 with actual versus estimated weeks.
 
-If a task seems to need a later milestone's work, stop and say so (CLAUDE.md §5).
+If a task seems to need a later milestone's work, stop and say so ([`AGENTS.md`](../../AGENTS.md)).
 
 ## 6. The decision records each milestone writes
 
@@ -192,7 +192,7 @@ Each arrives with an update to `java-style.md` §1. Where a Checkstyle import ba
 the exception is a Checker-level `SuppressionSingleFilter`: it targets the ban's module `id`
 (`bannedDependencies` for `org.rocksdb` in `shale-bench/…/baseline/`; `bannedJdkApis` for
 `com.sun.net.httpserver` in `DemoHttpServer.java`), scoped by file path. `verifyModuleGraph`
-(M8) enforces the module arrows of CLAUDE.md §2 in `check`.
+(M8) enforces the module arrows of ADR-0013 in `check`.
 
 **CI-only tools**, not dependencies of any module:
 - D5: `postgresql-client` for the `psql` smoke test;

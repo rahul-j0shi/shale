@@ -82,7 +82,7 @@ first-class logged record, not the absence of one.
 
 The single line where data becomes durable is `channel.force(false)` in
 [`WalWriter.sync`](../../shale-core/src/main/java/dev/shale/wal/WalWriter.java), and it is the only
-place a `// DURABILITY:` marker appears in the WAL — satisfying CLAUDE.md N3 (every write path states
+place a `// DURABILITY:` marker appears in the WAL — satisfying principle N3 (every write path states
 where durability happens). The fsync is timed through the injected `Clock` into `wal.sync.duration`,
 never `System.nanoTime()` directly (N8, testability).
 
@@ -200,7 +200,7 @@ look superficially similar at the tail of a file:
 - **Corruption** — a fragment that is fully present but wrong: a CRC mismatch, a length that overruns
   its block, an out-of-sequence fragment type, or a bad file header/magic. These are **never**
   silently skipped or repaired — `CorruptionException` carries the file offset and expected/actual
-  values (CLAUDE.md N4). A present-but-wrong byte is a real fault; a missing byte is a torn tail.
+  values (principle N4). A present-but-wrong byte is a real fault; a missing byte is a torn tail.
 
 > **Known gap (found 2026-10, fixed by M4.5).** The reader learns *whether* a byte is missing from
 > the `length` field, which no CRC covers, and it takes the `ZERO` branch before checking any CRC.

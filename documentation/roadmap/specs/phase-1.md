@@ -351,7 +351,7 @@ A test starts a second Java process that writes numbered keys and prints each nu
 
 Tidy up, write down what we learned, and publish the first public version, v0.5.0. The front page can then say, with numbers, which failures Shale survives.
 
-- Move the 12 defects to the bug log's closed list, each with its commit and test.
+- Move the fixed defects to the bug log's closed list, each with its commit and test.
 - Write the M4.5 and M5 architecture pages and a one-page package map.
 - Print the crash test's summary line in CI.
 - Run PIT once on `coding`, `key`, `log` and the decoders. It plants small bugs and shows which ones no test notices. Nobody has checked that it supports Java 25. If it doesn't, skip it and say so.
