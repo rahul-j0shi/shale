@@ -6,14 +6,12 @@ October 2026 engineering review, §11). **Starts from:** `main` at `acde019`: M0
 `./gradlew build crashTest` green on JDK 25 (161 tests). **Why and what:** the
 [charter](charter.md) and [ADR-0013](../adr/0013-shaledb-see-through-database.md).
 
-> **Changed on 2026-12-23: the engine comes first.** The next release is the storage engine on its
-> own: M4.5 to M8, then a study of write stalls, off-heap memory and filter sizing. The SQL layer
-> (D1 to D7) becomes a later, optional phase. M6 will build one compaction picker that each level
-> can set anywhere between leveled and tiered, instead of two separate ones. The sections below
-> still describe the earlier plan and will be rewritten to match.
+> **To see what to build next, open [`next.md`](next.md).** The engine now comes
+> before the SQL layer. Its first big piece is a page that attacks Shale and shows its weak spots, and
+> the fixes follow. Compaction will be one picker instead of two. The sections below still describe the
+> earlier plan. They will be rewritten in step 0.4.
 
-This page orders everything left to build. Pick up the first milestone in §10 that is not ✅ and
-follow its plan. **Every plan uses one template:**
+This page orders the milestones. **Every plan uses one template:**
 - where the code will be at its start;
 - the decided design, down to byte layouts, algorithms and error codes;
 - a table of the new and changed types;
@@ -237,7 +235,7 @@ demonstrations. They are the claim.
 | Id | Status | Estimate (weeks) | Actual | Notes |
 |---|---|---|---|---|
 | M0–M4 | ✅ | 3–6 | ~2.5 | tag `m4-merge`; see the [changelog](../../CHANGELOG.md) |
-| M4.5 | ⏭ next | 2–3 | | ADR-0024 already accepted; start at Step 0 |
+| M4.5 | ☐ | 2–3 | | ADR-0024 already accepted. [`next.md`](next.md) says what comes first |
 | M5 | ☐ | 3–4 | | write ADR-0012 first |
 | M5.5 · M6 · M7 · M8 | ☐ | 12–17 | | |
 | D1–D7 | ☐ | 17–24 | | |
