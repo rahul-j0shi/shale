@@ -43,9 +43,9 @@ subprojects {
     }
 
     dependencies {
-        "testImplementation"(platform("org.junit:junit-bom:5.11.4"))
-        "testImplementation"("org.junit.jupiter:junit-jupiter")
-        "testRuntimeOnly"("org.junit.platform:junit-platform-launcher")
+        "testImplementation"(platform(rootProject.libs.junit.bom))
+        "testImplementation"(rootProject.libs.junit.jupiter)
+        "testRuntimeOnly"(rootProject.libs.junit.platform.launcher)
     }
 
     // Compile with the project's expectations made explicit.
@@ -66,12 +66,12 @@ subprojects {
 
     val testSources = extensions.getByType<SourceSetContainer>()
 
-    // Fast unit tests: everything except the slow, tagged tiers.
+    // Fast unit tests: everything except the slow, tagged tiers. No tier uses Thread.sleep: time
+    // comes from the injected Clock, and randomness from a printed seed.
     tasks.named<Test>("test") {
         useJUnitPlatform { excludeTags("crash", "soak") }
     }
 
-    // N8: no Thread.sleep — these run on the injected Clock and seeded randomness.
     tasks.register<Test>("crashTest") {
         group = "verification"
         description = "Fault-injection / crash-recovery suite (JUnit tag: crash)."
