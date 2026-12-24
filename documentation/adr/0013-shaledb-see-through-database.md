@@ -1,6 +1,7 @@
 # 0013. ShaleDB: a see-through database — purpose, scope, modules and dependencies
 
-- **Status:** Accepted
+- **Status:** Accepted — amended by [ADR-0025](0025-engine-first.md): the engine is finished and shown
+  first, and the SQL layer becomes a later, optional phase
 - **Date:** 2026-09-26
 - **Milestone:** applies from M5; first new module at D1
 - **Reversible:** yes — the scope and module layout can change without touching any engine format

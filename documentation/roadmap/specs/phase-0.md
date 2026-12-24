@@ -15,7 +15,7 @@ The project's front page on GitHub now describes what really exists. Several oth
 
 The README and license are on `main`. The other pages still describe a SQL database as the goal.
 - **Build:**
-  - ADR-0025, engine first. One page that amends ADR-0013. The other pages to change are in the [cleanup list](cleanup-list.md).
+  - ADR-0025, engine first, is written. The other pages to change are in the [cleanup list](cleanup-list.md).
   - `charter.md` and `completion-plan.md`, rewritten around the engine and the six phases.
   - `roadmap/later/`, holding the seven SQL plans (D1 to D7), moved unchanged.
   - The GitHub description, topics and settings. Only the owner can change those.

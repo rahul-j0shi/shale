@@ -4,6 +4,9 @@ The purpose, the design choices that follow from it, what is in and out of scope
 success is judged. The decision behind it is [ADR-0013](../adr/0013-shaledb-see-through-database.md);
 the working order of milestones is the [completion plan](completion-plan.md).
 
+> **The engine now comes first** ([ADR-0025](../adr/0025-engine-first.md)). The next release is the
+> storage engine on its own. The SQL database that this page describes is a later, optional phase.
+
 ## 1. Why this exists
 
 **A database's real costs are hard to see, and hardest on LSM storage.** LSM engines now sit

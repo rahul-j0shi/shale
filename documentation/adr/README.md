@@ -47,8 +47,9 @@ next week, or anything already decided by an existing ADR.
 | 0009 | Skiplist memtable: single writer, lock-free readers, on-heap | Accepted | partly |
 | 0010 | SSTable on-disk format: a LevelDB block table, uncompressed | Accepted, amended by 0024 | **no** |
 | 0011 | Read through one InternalIterator seam, merged by a heap, pinned by the cursor | Accepted | partly |
-| 0013 | ShaleDB: a see-through database — purpose, scope, modules and dependencies | Accepted | yes |
+| 0013 | ShaleDB: a see-through database — purpose, scope, modules and dependencies | Accepted, amended by 0025 | yes |
 | 0024 | Protect the log framing, and let recovery decide only on verified bytes | Accepted | **no** |
+| 0025 | Finish the storage engine first, and show its weak spots | Accepted | yes |
 
 **0003** (the original module layout) was withdrawn when ADR-0013 replaced it. **0012 is
 reserved** for the M5 manifest and recovery decision
