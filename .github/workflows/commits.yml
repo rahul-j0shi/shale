@@ -1,5 +1,5 @@
-# Rejects a branch whose commits break documentation/conventions/commits.md: a wrong author or
-# committer, an assistant trailer, a malformed subject, a merge commit, or a bad branch name.
+# Runs the same checks as scripts/check.sh on a clean machine, so that a clone without the pre-push
+# hook cannot skip them: who made each commit, what it changes, and whether the pages' links work.
 name: commits
 
 on:
@@ -27,10 +27,17 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           BRANCH: ${{ github.head_ref }}
-        run: bash scripts/check-commits.sh "$BASE..HEAD" "$BRANCH"
+        run: |
+          bash scripts/check-commits.sh "$BASE..HEAD" "$BRANCH"
+          bash scripts/check-changes.sh "$BASE..HEAD"
 
       - name: Check the push to main
         if: github.event_name == 'push' && !github.event.forced
         env:
           BEFORE: ${{ github.event.before }}
-        run: bash scripts/check-commits.sh "$BEFORE..HEAD" main
+        run: |
+          bash scripts/check-commits.sh "$BEFORE..HEAD" main
+          bash scripts/check-changes.sh "$BEFORE..HEAD"
+
+      - name: Check the links
+        run: python3 -I scripts/check-links.py

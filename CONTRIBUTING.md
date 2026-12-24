@@ -29,15 +29,15 @@ the scripts install goes in `.tools/`, so deleting that folder removes it.
 
 ## Make a change
 
-1. **Choose the work.** The [plan](documentation/roadmap/completion-plan.md#10-status) lists it in order.
-   The first unfinished milestone is next.
+1. **Choose the work.** [What is next](documentation/roadmap/next.md) lists every step in order, and links
+   to a page that says how to build it.
 2. **Start a branch** from `main`, with a name such as `m06/leveled-compaction` or `fix/wal-torn-tail`.
    [Commits and branches](documentation/conventions/commits.md) explains the names.
 3. **Write down a big decision first.** If the change touches bytes on disk, the public API or the module
    graph, it needs a [decision record](documentation/adr/README.md).
 4. **Write a test that fails, then the change that makes it pass.** That shows the test really catches the
    problem.
-5. **Run the checks:** `./gradlew build crashTest`.
+5. **Commit it, then run every check:** `./scripts/check.sh`.
 6. **Open a pull request** after rebasing on `main`.
 
 The owner lands each change from the command line, by rebasing and fast-forwarding `main`. GitHub's merge
@@ -45,7 +45,7 @@ button is not used, because it records GitHub as the committer.
 
 ## Before you push
 
-- [ ] `./gradlew build crashTest` passes
+- [ ] `./scripts/check.sh` passes
 - [ ] A fix includes a test that fails without it
 - [ ] A claim about durability has a crash test
 - [ ] A change to bytes on disk raises the version, updates `format.md` and adds a golden file, which is a

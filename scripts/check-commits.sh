@@ -12,7 +12,7 @@ EMAIL="rahuljoshi0925@gmail.com"
 NAMES='^(Rahul|Rahul Joshi)$'
 BRANCH='^((m[0-9]{2}(-5|[a-z])?|fix|perf|refactor|docs|build|spike)/[a-z0-9]+(-[a-z0-9]+)*|adr/[0-9]{4}(-[a-z0-9]+)+)$'
 SUBJECT='^(feat|fix|perf|refactor|test|docs|build|style|chore)(\([a-z]+\))?: [^ ].*[^.]$'
-ASSISTANT_TRAILER='^(co-authored-by:.*(claude|anthropic|copilot|openai)|claude-session:|generated with )'
+ASSISTANT_TRAILER='^(co-authored-by:|[a-z]+-session:|[^a-z]*(generated|made|created|written) (with|by) .*(claude|codex|copilot|cursor|gemini|chatgpt|openai|anthropic))'
 
 range="${1:?usage: check-commits.sh <range> [branch]}"
 branch="${2:-}"
@@ -42,7 +42,7 @@ for commit in $commits; do
   done
 
   if git log -1 --format=%B "$commit" | grep -qiE "$ASSISTANT_TRAILER"; then
-    report "$short carries an assistant trailer"
+    report "$short names a co-author, an AI tool or a session; the owner is the only author"
   fi
   if [ "$parents" -gt 1 ]; then
     report "$short is a merge commit; rebase and fast-forward instead"

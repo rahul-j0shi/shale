@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Runs scripts/check-commits.sh on what is about to be pushed.
+# Checks the commits that are about to be pushed, and refuses to rewrite main.
 # Enable once per clone: git config core.hooksPath .githooks
 #
 set -euo pipefail
@@ -15,10 +15,16 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     refs/heads/*) branch="${remote_ref#refs/heads/}" ;;
     *) continue ;; # tags carry no new rules
   esac
+  if [ "$branch" = "main" ] && [ "$remote_sha" != "$zero" ] &&
+    ! git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null; then
+    echo "This push would rewrite main or drop commits from it. Fetch and rebase first." >&2
+    exit 1
+  fi
   if [ "$remote_sha" = "$zero" ] || ! git cat-file -e "$remote_sha" 2>/dev/null; then
     range="refs/remotes/$remote/main..$local_sha"
   else
     range="$remote_sha..$local_sha"
   fi
   bash "$root/scripts/check-commits.sh" "$range" "$branch"
+  bash "$root/scripts/check-changes.sh" "$range"
 done
