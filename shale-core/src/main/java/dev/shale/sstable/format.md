@@ -137,8 +137,13 @@ FOOTER  [80, 132), 52 bytes
 
 The CRCs and offsets above are pinned by the committed golden file
 `shale-core/src/test/resources/golden/sstable/v1/two-puts.sst` and its `.json` sibling; the golden
-test decodes it and asserts the logical contents, and a bit-flip-at-every-offset test asserts every
-corruption is detected or provably harmless (on-disk-formats.md §3, §4).
+test decodes it and asserts the logical contents.
+
+**What the damage test covers.** `SSTableTest` takes one small table and inverts one whole byte at a
+time, until every byte has had its turn. Each time, the reader must refuse the table or still return
+the same contents. No test here yet flips a single bit, removes bytes from the end, or builds a table
+whose checksums are right but whose structure is wrong. That last kind can get through today
+([bug log](../../../../../../../documentation/bug-log.md#open-defects), SH-14 to SH-16).
 
 ## 8. Rationale
 
