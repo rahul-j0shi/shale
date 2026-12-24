@@ -44,7 +44,10 @@ data/
 .DS_Store
 Thumbs.db
 
-# Agent-harness configuration. Local tooling, not part of the project: it describes how a
-# particular assistant is driven, which is noise to anyone reading the engine.
-.claude/
+# Coding agents. The shared rules and skills are committed; personal settings are not.
+.claude/*
+!.claude/skills
+!.claude/settings.json
+CLAUDE.local.md
+AGENTS.override.md
 opencode.json

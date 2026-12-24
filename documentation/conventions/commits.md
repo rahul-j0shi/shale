@@ -64,9 +64,9 @@ reader would be surprised by. Two sentences beats none; four beats twelve.
 
 ## 2. Trailers
 
-Trailers are how this repo stays navigable, and they are grepable. Applying them is a
-discipline, not a gate: nothing rejects a commit that omits one, so the cost of a missing
-`Format-Change:` is paid later by whoever is bisecting a corrupt file.
+Trailers are how this repo stays navigable, and they are grepable. The checks insist on two of them,
+`Format-Change:` when a format version changes and `Benchmark:` on a `perf` commit. The others are a
+discipline: nothing rejects a commit that omits one.
 
 ```
 Milestone: M6
@@ -84,6 +84,7 @@ Refs: leveldb table_format.md; Database Internals ch. 7
 | `Reversible:` | Any change to public API, on-disk format, key encoding, or the module graph. State `yes`/`no` and why. |
 | `Benchmark:` | Mandatory on every `perf` commit. |
 | `ADR:` | When the commit implements a decision record. |
+| `Removes-Test:` | When a branch ends with fewer tests than it started with. Says why. |
 | `Refs:` | When implementing a paper or mirroring a reference implementation. |
 
 Install the template so these are in front of you:
@@ -92,10 +93,10 @@ Install the template so these are in front of you:
 git config commit.template .gitmessage
 ```
 
-**What is a gate.** `scripts/check-commits.sh` rejects a commit whose author or committer is not
-the repository owner, one that carries an AI tool's co-author or session trailer, a malformed
-subject, a merge commit, and a branch name outside §5.1. CI runs it, and so does the pre-push hook
-once `git config core.hooksPath .githooks` is set.
+**What is a gate.** `scripts/check-commits.sh` checks who made each commit, its subject, its trailers
+and the branch name. `scripts/check-changes.sh` checks what the commits change. CI runs both, and so
+does the pre-push hook once `./scripts/setup.sh` has been run in the clone. The full list of rules and
+checks is in [`.agents/README.md`](../../.agents/README.md#what-checks-each-rule).
 
 ---
 
