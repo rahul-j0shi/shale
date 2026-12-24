@@ -16,7 +16,7 @@ that is not done.
 | Step | What | State |
 |---|---|---|
 | 0.4 | [Tell one story](specs/phase-0.md#04-tell-one-story--1-day-left) | **next** |
-| 0.5 | [Repair the speed test](specs/phase-0.md#05-repair-the-speed-test--075-day) |  |
+| 0.5 | [Repair the speed test](specs/phase-0.md#05-repair-the-speed-test--075-day) | **done** |
 | 0.6 | [Correct what is wrong](specs/phase-0.md#06-correct-what-is-wrong--05-day) |  |
 | 0.7 | [Show the cracks](specs/phase-0.md#07-show-the-cracks--5-days) |  |
 | 1.7 | [Keep three old logs for testing](specs/phase-0.md#17-keep-three-old-logs-for-testing--1-day) |  |

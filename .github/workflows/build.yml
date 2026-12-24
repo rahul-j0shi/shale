@@ -1,20 +1,12 @@
-# The build gate, run on every push and pull request.
-#
-# java-style.md §1, ADR-0002 and commits.md all assert that the rules below are "checked in
-# CI". This workflow is what makes that true: the same tasks a contributor runs locally,
-# on a clean machine, with no vendored toolchain to hide behind.
-#
-# The repo's local toolchain is the JDK vendored in .tools/ (see scripts/env.sh), which is
-# gitignored and therefore absent here. setup-java installs Temurin 25 and exports
-# JAVA_HOME; Gradle's toolchain detection finds it there, which is why
-# org.gradle.java.installations.auto-download=false can stay off — CI never downloads a JDK
-# behind our back either.
+# The same checks that you run on your own computer, on a clean machine.
+# setup-java provides JDK 25 here, in place of the copy in .tools/ (scripts/env.sh).
+# Gradle never downloads a JDK by itself (gradle.properties).
 name: build
 
 on:
   push:
     branches: [main]
-    tags: ['m*']
+    tags: ['m*', 'v*']
   pull_request:
   workflow_dispatch:
 
@@ -51,6 +43,10 @@ jobs:
 
       - name: Crash-recovery suite
         run: ./gradlew crashTest --no-daemon --stacktrace
+
+      # Shows that the benchmarks still run. Numbers from a shared machine mean nothing.
+      - name: Benchmarks, one quick round
+        run: ./gradlew :shale-bench:jmh -PjmhQuick --no-daemon --stacktrace
 
       - name: Upload test reports on failure
         if: failure()
