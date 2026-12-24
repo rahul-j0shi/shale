@@ -1,19 +1,25 @@
-# shale-bench — *harness wired, no benchmarks written yet*
+# shale-bench: the speed tests
 
-The JMH plugin is applied and `shale-core` is on the benchmark classpath, so
-`./gradlew :shale-bench:jmh` runs — it simply has nothing to run. Benchmark sources belong in
-`src/jmh/java`.
+This module measures how fast Shale does things. It uses JMH, the usual Java tool for timing small
+pieces of code. So far it holds one small benchmark. It shows that the setup works, and it says
+nothing yet about how fast Shale is.
 
-**Why it is empty.** `commits.md` §4 rejects a `perf` commit without a `Benchmark:` trailer,
-and nothing in the engine has been optimised yet: correctness first, measurement second,
-optimisation third.
+| Command | What it does |
+|---|---|
+| `./gradlew :shale-bench:jmh` | Runs every benchmark in full. Use this one for numbers you want to keep |
+| `./gradlew :shale-bench:jmh -PjmhQuick` | Runs each one for a moment, to check that it still works. Ignore its numbers |
+| `./gradlew :shale-bench:jmh -PjmhIncludes=Varints` | Runs only the benchmarks whose name matches |
 
-**When that changes.** A small baseline arrives before the write path changes, as M5.5's first
-benchmark step. It covers write and read throughput, flush-tail latency, and the read fan-out of
-an empty scan and a missing key over 1, 16 and 128 tables, the measurement the October 2026 review
-asked for (SH-07, SH-17). Its results are committed as `documentation/benchmarks/0001-…`, so M6's
-range selection can be checked against them. The full
-engine suite — db_bench-style workloads, the amplification counters, and RocksDB as a reference
-baseline — is M8. The SQL-level workload, with SQLite as its reference, arrives with the demo (D7).
-This is the only module allowed to depend on reference baselines, and no production module may
-depend on it (ADR-0013).
+| Benchmark | What it times |
+|---|---|
+| [`VarintsBenchmark`](src/jmh/java/dev/shale/bench/micro/VarintsBenchmark.java) | Turning one number into bytes and back, for numbers that take 1, 5 and 10 bytes |
+
+**Why so few.** Shale has to be correct before it gets fast. Benchmarks of saving and reading arrive
+just before the first change that is meant to make them faster. The comparison with other storage
+engines comes last.
+
+**The rule for speed changes.** A `perf` commit must carry a `Benchmark:` line with the numbers from
+before and after ([commits.md §4](../documentation/conventions/commits.md#4-the-perf-rule)).
+
+Other storage engines may be used here, only to compare with. Nothing that ships may depend on this
+module ([ADR-0013](../documentation/adr/0013-shaledb-see-through-database.md)).
